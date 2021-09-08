@@ -253,7 +253,7 @@ producing random psychedelic art.
 
 **Color Images**
 
-![](/img/color1.jpg)\ ![](/img/color2.jpg)\ ![](/img/color3.jpg)
+![](../img/color1.jpg)\ ![](../img/color2.jpg)\ ![](../img/color3.jpg)
 
 **Gray Scale Images**
 
