@@ -15,11 +15,11 @@ your solution.
 
 The assignment is in the files:
 
-1. [src/TailRecursion.hs](src/TailRecursion.hs) and
-   [src/RandomArt.hs](/src/RandomArt.hs) has skeleton
+1. [src/TailRecursion.hs](../blob/master/src/TailRecursion.hs) and
+   [src/RandomArt.hs](../blob/master/src/RandomArt.hs) has skeleton
    functions with missing bodies that you will fill in,
 
-2. [tests/Test.hs](tests/Test.hs) has some sample tests,
+2. [tests/Test.hs](../blob/master/tests/Test.hs) has some sample tests,
    and testing code that you will use to check your
    assignments before submitting.
 
@@ -36,7 +36,7 @@ with suitable Haskell implementations.
 Most of the points, will be awarded automatically, by
 **evaluating your functions against a given test suite**.
 
-[Tests.hs](/tests/Test.hs) contains a very small suite
+[Tests.hs](../blob/master/tests/Test.hs) contains a very small suite
 of tests which gives you a flavor of of these tests.
 When you run
 
