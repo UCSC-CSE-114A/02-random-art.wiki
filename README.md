@@ -15,11 +15,11 @@ your solution.
 
 The assignment is in the files:
 
-1. [src/TailRecursion.hs](/src/TailRecursion.hs) and
+1. ![src/TailRecursion.hs](/src/TailRecursion.hs) and
    [src/RandomArt.hs](/src/RandomArt.hs) has skeleton
    functions with missing bodies that you will fill in,
 
-2. [tests/Test.hs](/tests/Test.hs) has some sample tests,
+2. ![tests/Test.hs](/tests/Test.hs) has some sample tests,
    and testing code that you will use to check your
    assignments before submitting.
 
