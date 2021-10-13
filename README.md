@@ -258,11 +258,11 @@ producing random psychedelic art.
 
 **Color Images**
 
-![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/color1.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/color2.jpg)\ ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/color3.jpg)
+![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/color1.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/color2.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/color3.jpg)
 
 **Gray Scale Images**
 
-![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/art_g_sample.jpg)\ ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/gray2.jpg)\ ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/gray3.jpg)
+![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/art_g_sample.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/gray2.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/gray3.jpg)
 
 
 ### (a) 15 points
