@@ -20,11 +20,11 @@ your solution.
 
 The assignment is in the files:
 
-1. [src/TailRecursion.hs](../blob/master/src/TailRecursion.hs) and
-   [src/RandomArt.hs](../blob/master/src/RandomArt.hs) has skeleton
+1. [src/TailRecursion.hs](../blob/main/src/TailRecursion.hs) and
+   [src/RandomArt.hs](../blob/main/src/RandomArt.hs) has skeleton
    functions with missing bodies that you will fill in,
 
-2. [tests/Test.hs](../blob/master/tests/Test.hs) has some sample tests,
+2. [tests/Test.hs](../blob/main/tests/Test.hs) has some sample tests,
    and testing code that you will use to check your
    assignments before submitting.
 
@@ -41,7 +41,7 @@ with suitable Haskell implementations.
 Most of the points, will be awarded automatically, by
 **evaluating your functions against a given test suite**.
 
-[Tests.hs](../blob/master/tests/Test.hs) contains a very small suite
+[Tests.hs](../blob/main/tests/Test.hs) contains a very small suite
 of tests which gives you a flavor of of these tests.
 When you run
 
@@ -258,11 +258,11 @@ producing random psychedelic art.
 
 **Color Images**
 
-![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/color1.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/color2.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/color3.jpg)
+![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/color1.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/color2.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/color3.jpg)
 
 **Gray Scale Images**
 
-![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/art_g_sample.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/gray2.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/master/img/gray3.jpg)
+![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/art_g_sample.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/gray2.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/gray3.jpg)
 
 
 ### (a) 15 points
