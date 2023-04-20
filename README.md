@@ -1,28 +1,31 @@
 # Assignment 2: Random Art (160 points)
 
 ## Forming groups
-If you wish, this assignment may be completed by groups of two.  When accepting the assignment, please create a group name based on your CruzIDs in alphanumeric order. For example, if your group consists of two students with CruzIDs `ghopper` and `alovelac`, then the group name should be `alovelac-ghopper`.  Failure to properly name your group might result in confusion during grading, so please try to do this correctly!  **It is difficult (but not impossible) to change groups after the assignment has been accepted, so it is best to coordinate with your partner before creating a group to avoid mistakes.**
+
+If you wish, this assignment may be completed by groups of two.
 
 ## Submission Instructions
+
 To submit your code, first commit and push your repository to GitHub. To see the output of the auto-grader tests, click 'Pull Requests' and select Feedback. You can see the output of the tests under the Checks tab.
 
 **When you have completed the assignment, submit your repo to Gradescope by choosing GitHub as the submission method and selecting your repository and the branch containing your completed assignment. Unless you created your own branches, the branch is called 'main'**. You can access Gradescope through the Canvas assignment page.
 
+If you work in a group of two, follow the [Gradescope instructions for group assignment submissions](https://help.gradescope.com/article/m5qz2xsnjy-student-add-group-members).
+
 ## Overview
 
-The objective of this assignment is for you to have fun learning
-about recursion, recursive datatypes, and make some pretty
-cool pictures. All the problems require relatively little
+The objective of this assignment is for you to improve your understanding of recursion and recursive datatypes, which are key for understanding how programming languages are implemented.  In the first part of the assignment, you'll get practice with tail recursion.  In the second part of the assignment, you'll define a (recursive, of course!) type for **expressions** in a small, special-purpose programming language, and you'll implement an **interpreter** for those expressions, which will ultimately produce a random psychedelic image!
+
+All the problems require relatively little
 code ranging from 2 to 10 lines. If any function requires
 more than that, you can be sure that you need to rethink
 your solution.
 
-
 The assignment is in the files:
 
 1. [src/TailRecursion.hs](../blob/main/src/TailRecursion.hs) and
-   [src/RandomArt.hs](../blob/main/src/RandomArt.hs) has skeleton
-   functions with missing bodies that you will fill in,
+   [src/RandomArt.hs](../blob/main/src/RandomArt.hs) have skeleton
+   functions with missing bodies that you will fill in.
 
 2. [tests/Test.hs](../blob/main/tests/Test.hs) has some sample tests,
    and testing code that you will use to check your
@@ -38,11 +41,11 @@ with suitable Haskell implementations.
 
 ## Assignment Testing and Evaluation
 
-Most of the points, will be awarded automatically, by
+Most of the points will be awarded automatically, by
 **evaluating your functions against a given test suite**.
 
 [Tests.hs](../blob/main/tests/Test.hs) contains a very small suite
-of tests which gives you a flavor of of these tests.
+of tests which gives you a flavor of these tests.
 When you run
 
 ```shell
@@ -248,12 +251,12 @@ ghci> fixpointW g 0
 
 ## Problem #2: Random Art
 
-At the end of this assignment, you should be able to produce
+By the end of this assignment, you should be able to produce
 pictures of the kind shown below. To do so, we shall devise a
 grammar for a certain class of expressions, design a Haskell
 datatype whose values correspond to such expressions, write
 code to evaluate the expressions, and then write a function
-that randomly generates such expressions and plots them thus
+that randomly generates such expressions and plots them, thus
 producing random psychedelic art.
 
 **Color Images**
