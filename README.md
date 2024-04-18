@@ -1,58 +1,87 @@
 # Assignment 2: Random Art (160 points)
 
-## Forming groups
+The objective of this assignment is for you to improve your understanding of recursion and recursive datatypes, which are key for understanding how programming languages are implemented.  In the first part of the assignment, you'll get practice with tail recursion.  In the second part of the assignment, you'll define a (recursive, of course!) type for **expressions** in a small, special-purpose programming language, and you'll implement an **interpreter** for those expressions, which will ultimately produce a random psychedelic image!
 
 If you wish, this assignment may be completed by groups of two.
 
+
+## Environment and Setup
+
+To complete this assignment, you will need the following tools installed. You can either install these on your own system, or use the [CSE 114A Dev Container](https://github.com/UCSC-CSE-114A/cs114a-devcontainer), which has everything you need preinstalled.
+
+* Haskell's [Stack](https://docs.haskellstack.org/en/stable/) toolchain
+    - The Stack website has specific instructions for each operating system (e.g. Windows, MacOS).
+* The UCSC [autograder](https://github.com/edulinq/autograder-py) command-line interface
+    - This can be installed using `python3 -m pip install autograder-py`.
+    - You will need to have Python installed on your system to use the autograder client.
+
+Next, you need to configure the autograder client (so that it knows who you are!). This config file contains your credentials, so `config.json` should **not** be committed to your Git repository. (This is especially important for group assignments!)
+
+1. Copy the provided `config.example.json` file into a new `config.json` file.
+    - **WARNING:** Do not use a config file from any other source! If you use a different assignment's config, you may inadvertently submit to the wrong assignment, potentially losing points across *both* assignments.
+2. Replace the "user" field in `config.json` with your UCSC student emial.
+3. Replace the "pass" field in `config.json` with the special autograder password you should have received at the start of the course.
+    - **WARNING:** This is *not* the same as your UCSC Blue or Gold password -- that's the wrong password!
+    - If you haven't received an email with an autograder password, contact course staff.
+
+You can use the command `python3 -m autograder.cli.submission.peek` to check whether your configuration is correct. If you haven't submitted to this assignment yet, you should see the following output:
+
+```
+No past submission found for this assignment.
+```
+
+If you see something else, you may be submitting to the wrong assignment -- double-check the steps above to make sure you haven't copied a configuration from the wrong location!
+
+
 ## Submission Instructions
 
-To submit your code, first commit and push your repository to GitHub. To see the output of the auto-grader tests, click 'Pull Requests' and select Feedback. You can see the output of the tests under the Checks tab.
+When you are ready to submit your solutions to the autograder, follow these instructions step-by-step:
 
-**When you have completed the assignment, submit your repo to Gradescope by choosing GitHub as the submission method and selecting your repository and the branch containing your completed assignment. Unless you created your own branches, the branch is called 'main'**. You can access Gradescope through the Canvas assignment page.
+1. You **must** create a file `INTEGRITY.md` at the top level of your assignment repository in which you give credit to all sources you used while working on the assignment. Thorough citation is the way to avoid running afoul of accusations of misconduct.
+    - So that you have an idea of the level of detail that is expected, there is an [example `INTEGRITY.md` file](https://ucsc-cse-114a.github.io/spring24/static_files/INTEGRITY.example.md) that you can reference.
+    - If you didn't reference any external sources, just say so in `INTEGRITY.md`.
+2. Commit your changes and push your Git repository. (You should be doing this regularly anyway!)
+3. Submit your solutions using the autograder client:
+    ```shell
+    python3 -m autograder.cli.submission.submit INTEGRITY.md src/TailRecursion.hs src/RandomArt.hs
+    ```
+    This command will submit your code for evaluation and print out the autograding results.
 
-If you work in a group of two, follow the [Gradescope instructions for group assignment submissions](https://help.gradescope.com/article/m5qz2xsnjy-student-add-group-members).
+You can submit as many times as you like before the deadline, and only the last submission will be counted.
 
-## Overview
+The autograder client has several other commands that you might find useful.
+* To see the results of your last submission, use `python3 -m autograder.cli.submission.peek`.
+* To see the results of all of your previous submissions, use `python3 -m autograder.cli.submission.history`.
 
-The objective of this assignment is for you to improve your understanding of recursion and recursive datatypes, which are key for understanding how programming languages are implemented.  In the first part of the assignment, you'll get practice with tail recursion.  In the second part of the assignment, you'll define a (recursive, of course!) type for **expressions** in a small, special-purpose programming language, and you'll implement an **interpreter** for those expressions, which will ultimately produce a random psychedelic image!
+The [autograder client documentation](https://github.com/edulinq/autograder-py/blob/main/README.md#commands-for-students) has a fuller list of commands and their uses.
 
-All the problems require relatively little
-code ranging from 2 to 10 lines. If any function requires
-more than that, you can be sure that you need to rethink
-your solution.
+If you cannot get your implementation of a function to compile by the time you submit your solutions, leave the broken function defined as `error ...`, with your partial solution enclosed below as a comment. Since all of your solutions are are compiled together, a compile-time error with one solution would prevent **all** of them from being graded!
 
-The assignment is in the files:
 
-1. [src/TailRecursion.hs](../blob/main/src/TailRecursion.hs) and
-   [src/RandomArt.hs](../blob/main/src/RandomArt.hs) have skeleton
-   functions with missing bodies that you will fill in.
+## Solving the Problems
 
-2. [tests/Test.hs](../blob/main/tests/Test.hs) has some sample tests,
-   and testing code that you will use to check your
-   assignments before submitting.
-
-You should only need to modify the parts of the files which say:
+In this assignment, you will edit the [src/TailRecursion.hs](../blob/main/src/TailRecursion.hs) and
+   [src/RandomArt.hs](../blob/main/src/RandomArt.hs) files. These files contain a set of functions with bodies that simply throw an error (`error "TBD: "`); your mission is to complete those functions according to the problem descriptions below. You should only need to modify the parts of the files that say `error "TBD: ..."` with suitable Haskell implementations. However, you may define your own helper functions if it helps you; and if you're asked to fill in a function definition, such as:
 
 ```haskell
-error "TBD:..."
+f xs = error "TBD: ..."
 ```
 
-with suitable Haskell implementations.
+you are also allowed to split this definition into multiple equations, like so:
 
-## Assignment Testing and Evaluation
-
-Most of the points will be awarded automatically, by
-**evaluating your functions against a given test suite**.
-
-[Tests.hs](../blob/main/tests/Test.hs) contains a very small suite
-of tests which gives you a flavor of these tests.
-When you run
-
-```shell
-$ make test
+```haskell
+f []     = ...
+f (x:xs) = ...
 ```
 
-Your last lines should have
+All the problems require relatively little code ranging from 2 to 10 lines. If any function requires more than that, you can be sure that you need to rethink your solution.
+
+
+## Checking your Solutions
+
+As you complete each problem, you should run `stack test` to check for various possible issues with your solution. If any tests fail, you will not get full credit. Conversely, you should assume that the autograder may run some additional tests that are not included with the assignment; so having a clean `stack test` does not necessarily mean that your assignment will get full points. You should only trust the numbers reported by the autograder when you [submit your assignment](https://github.com/UCSC-CSE-114A/01-haskell/wiki/README/_edit#submission-instructions).
+
+When you run `stack test`, the end of the output should include the lines
 
 ```
 All N tests passed (...)
@@ -66,24 +95,21 @@ K out of N tests failed
 OVERALL SCORE = ... / ...
 ```
 
-**If your output does not have one of the above your code will receive a zero**
+**If your output does not have one of the above, your code will receive a zero.**
 
-If for some problem, you cannot get the code to compile,
-leave it as is with the `error ...` with your partial
-solution enclosed below as a comment.
+The other lines will give you a readout for each test. You are encouraged to try to understand the testing code, but you will not be graded on this.
 
-The other lines will give you a readout for each test.
-You are encouraged to try to understand the testing code,
-but you will not be graded on this.
+You may also find it useful to use the Haskell interpreter, GHCi, to test your code by hand. To do this, run the `stack ghci` command, which should wait for further input on a `ghci> ` prompt. You can enter Haskell expressions at this prompt to evaluate them, including expressions that use functions defined in the assignment. The [`ghci` documentation](https://downloads.haskell.org/ghc/latest/docs/users_guide/ghci.html) has a fuller introduction to GHCi.
 
-## Problem #1: Tail Recursion
 
-We say that a function is *tail recursive*
-if every recursive call is a [tail call](https://wiki.haskell.org/Tail_recursion)
-whose value is immediately
-returned by the procedure.
+# Problem Descriptions
 
-### (a) 15 points
+## Part 1: Tail Recursion
+
+We say that a function is *tail recursive* if every recursive call is a [tail call](https://wiki.haskell.org/Tail_recursion) whose value is immediately returned by the procedure.
+
+
+### Problem 1(a) 15 points
 
 Without using any built-in functions, write a
 *tail-recursive* function
@@ -114,10 +140,10 @@ ghci> assoc 0 "bob" [("ranjit",85), ("william",23), ("moose",44)]
 0
 ```
 
-### (b) 15 points
 
-Use the library function `elem` to **modify the skeleton** for
-`removeDuplicates` to obtain a function of type
+### Problem 1(b) 15 points
+
+Use the library function `elem` to **modify the skeleton** for `removeDuplicates` to obtain a function of type
 
 ```haskell
 removeDuplicates :: [Int] -> [Int]
@@ -133,10 +159,10 @@ ghci> removeDuplicates [1,6,2,4,12,2,13,12,6,9,13]
 [1,6,2,4,12,13,9]
 ```
 
-### (c) 20 points
 
-Without using any built-in functions, write a
-tail-recursive function:
+### Problem 1(c) 20 points
+
+Without using any built-in functions, write a tail-recursive function:
 
 ```haskell
 wwhile :: (a -> (Bool, a)) -> a -> a
@@ -165,7 +191,7 @@ The second item in the returned tuple is the input for the next recursive call.
 Thus, the final value will be `(false, <first value for which condition is no longer true>)`.
 
 
-### (d) 20 points
+### Problem 1(d) 20 points
 
 Fill in the implementation of the function
 
@@ -210,7 +236,8 @@ The last one is because `cos 0.739085` is approximately `0.739085`.
 It is possible for a function to have multiple fixpoints.
 This function should stop at the first one encountered.
 
-### (e) 20 points
+
+### Problem 1(e) 20 points
 
 Without using any built-in functions,
 **modify the skeleton** for `fixpointW`
@@ -249,7 +276,7 @@ ghci> fixpointW g 0
 ```
 
 
-## Problem #2: Random Art
+## Part 2: Random Art
 
 By the end of this assignment, you should be able to produce
 pictures of the kind shown below. To do so, we shall devise a
@@ -268,11 +295,9 @@ producing random psychedelic art.
 ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/art_g_sample.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/gray2.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/gray3.jpg)
 
 
-### (a) 15 points
+### Problem 2(a) 15 points
 
 The expressions described by the grammar:
-
-
 
 ```
 e ::= x
@@ -320,7 +345,8 @@ ghci> exprToString sampleExpr2
 "(x<y?sin(pi*x):cos(pi*y))"
 ```
 
-### (b) 15 points
+
+### Problem 2(b) 15 points
 
 Next, write a function
 
@@ -368,7 +394,8 @@ work correctly. A message `Assert failure...` is an
 indication that your `eval` is returning a value
 outside the valid range `[-1.0,1.0]`.
 
-### (c) 20 points
+
+### Problem 2(c) 20 points
 
 Next, consider the skeleton function:
 
@@ -436,7 +463,8 @@ for your favorite three color images in the bodies of
 `c1`, `c2`, `c3` respectively, and favorite three gray
 images in `g1`, `g2` , `g3`.
 
-### (d) 20 points
+
+### Problem 2(d) 20 points
 
 Finally, add **two** new operators to the grammar, i.e. to the
 datatype, by introducing two new datatype constructors, and adding the
