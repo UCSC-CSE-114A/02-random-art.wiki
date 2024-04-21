@@ -1,9 +1,6 @@
-# Assignment 2: Random Art (160 points)
+# Assignment 2: Tail Recursion and Random Art (160 points)
 
 The objective of this assignment is for you to improve your understanding of recursion and recursive datatypes, which are key for understanding how programming languages are implemented.  In the first part of the assignment, you'll get practice with tail recursion.  In the second part of the assignment, you'll define a (recursive, of course!) type for **expressions** in a small, special-purpose programming language, and you'll implement an **interpreter** for those expressions, which will ultimately produce a random psychedelic image!
-
-If you wish, this assignment may be completed by groups of two.
-
 
 ## Environment and Setup
 
@@ -101,180 +98,145 @@ The other lines will give you a readout for each test. You are encouraged to try
 
 You may also find it useful to use the Haskell interpreter, GHCi, to test your code by hand. To do this, run the `stack ghci` command, which should wait for further input on a `ghci> ` prompt. You can enter Haskell expressions at this prompt to evaluate them, including expressions that use functions defined in the assignment. The [`ghci` documentation](https://downloads.haskell.org/ghc/latest/docs/users_guide/ghci.html) has a fuller introduction to GHCi.
 
-
 # Problem Descriptions
 
 ## Part 1: Tail Recursion
 
-We say that a function is *tail recursive* if every recursive call is a [tail call](https://wiki.haskell.org/Tail_recursion) whose value is immediately returned by the procedure.
+We say that a recursive function is *tail-recursive* if every recursive call the function makes is in [*tail position*](https://en.wikipedia.org/wiki/Tail_call). A call is in tail position if it is the last thing the function does before returning.
+
+Consider the following implementation of the `listLength` function, which takes a list and returns its length:
+
+```haskell
+listLength :: [a] -> Int
+listLength []     = 0
+listLength (_:xs) = 1 + listLength xs
+```
+
+Unless it's called on an empty list, the last thing that `listLength` does before returning is a `+` operation -- it adds `1` together with the result of calling `listLength`.  Therefore, `listLength` is *not* tail-recursive, because the last thing it does before returning is call `+`, rather than making a recursive call to itself.
+
+When executed, non-tail-recursive functions can quickly run out of stack space.  If we call `listLength` on a particularly long list, it will quickly run out of space.  For instance, if we use Haskell's `replicate` function to create a list of 100 million `5`s and then call `listLength` on it, we may overflow the stack.
+
+Under the hood, tail-recursive functions can be efficiently implemented in such a way that each recursive call to a function can reuse the same *stack frame* as the previous call.  Unlike non-tail-recursive functions, which can quickly run out of stack space, tail-recursive functions only require a small constant amount of stack space to run.
+
+The following alternate implementation of `listLength`, `listLengthAcc`, is tail-recursive.  It uses an extra *accumulator* argument to accumulate the running total, so that there's no need to do addition outside of the recursive call.
+
+```haskell
+listLengthAcc :: [a] -> Int -> Int
+listLengthAcc []     n = n
+listLengthAcc (_:xs) n = listLengthAcc xs (n+1)
+```
+
+`listLengthAcc` takes an extra accumulator argument, so it has a different type than `listLength`.  We'd rather it have exactly the same type as `listLength`, so that it can be a drop-in replacement for `listLength`.  We can accomplish this in various ways.  For instance, we could have `listLengthAcc` call a helper function:
 
 
-### Problem 1(a) 15 points
+```haskell
+listLengthAcc :: [a] -> Int
+listLengthAcc x = listLengthAccHelper x 0
 
-Without using any built-in functions, write a
-*tail-recursive* function
+listLengthAccHelper :: [a] -> Int -> Int
+listLengthAccHelper []     n = n
+listLengthAccHelper (_:xs) n = listLengthAccHelper xs (n+1)
+```
+
+We could also define the helper function within a `where` clause attached to the `listLengthAcc` function:
+
+```haskell
+listLengthAcc' :: [a] -> Int
+listLengthAcc' xs = helper xs 0
+  where helper :: [a] -> Int -> Int
+        helper []     n = n
+        helper (_:xs) n = helper xs (n+1)
+```
+
+For this assignment, you are welcome to define top-level helper functions or use `where` clauses, whichever you prefer.
+
+### Problem 1(a): Tail-recursively looking up a value in a list (15 points)
+
+For this problem, you will implement a tail-recursive `assoc` function with the following signature:
 
 ```haskell
 assoc :: Int -> String -> [(String, Int)] -> Int
 ```
 
-such that
+`assoc` takes a default value `def` of type `Int`, a string `key` of type `String`, and a list `kvs` of *key-value pairs* of type `(String, Int)`.  It searches the list for the first key-value pair whose key matches the provided `key`, and returns the value associated with that key, which is of type `Int`.  If there is no match in the list for `key`, then `assoc` returns the default value, `def`.
 
-```haskell
-assoc def key [(k1,v1), (k2,v2), (k3,v3);...])
-```
-
-searches the list for the first `i` such that `ki` = `key`.
-If such a `ki` is found, then `vi` is returned.
-Otherwise, if no such `ki` exists in the list,
-the default value `def` is returned.
-
-Once you have implemented the function, you
-should get the following behavior:
+Here are two example calls to `assoc`:
 
 ```haskell
 ghci> assoc 0 "william" [("ranjit", 85), ("william",23), ("moose",44)])
 23
 
-ghci> assoc 0 "bob" [("ranjit",85), ("william",23), ("moose",44)]
+ghci> assoc 0 "bob" [("ranjit",85), ("william",23), ("moose",44)] -- "bob" doesn't match any entry in the list
 0
 ```
 
+Without using any built-in functions, write a *tail-recursive* implementation of `assoc`.
 
-### Problem 1(b) 15 points
+<details>
+  <summary>Hint</summary>
 
-Use the library function `elem` to **modify the skeleton** for `removeDuplicates` to obtain a function of type
+  What are the two things that `kvs` might be?  Write one equation to handle each case.
+</details>
 
-```haskell
-removeDuplicates :: [Int] -> [Int]
-```
+<details>
+  <summary>Hint</summary>
 
-such that `removeDuplicates ls` returns the list of elements of `ls` with all duplicates removed. The elements remaining in the list should have the same order as in `ls`. A duplicate would be any occurance of an element in `ls` beyond the first.
+  You shouldn't need a helper function or a `where` clause to write `assoc` tail-recursively.
+</details>
 
-Once you have implemented the function, you
-should get the following behavior:
+### Problem 1(b): Tail-recursively reversing a list (15 points)
 
-```haskell
-ghci> removeDuplicates [1,6,2,4,12,2,13,12,6,9,13]
-[1,6,2,4,12,13,9]
-```
+For assignment 1, you implemented a function `listReverse :: [a] -> [a]` that reverses a list.  However, your implementation was not necessarily tail-recursive.  For this problem, you will implement a function `listReverseTR :: [a] -> [a]` that has the same type as `listReverse`, but is tail-recursive.  Feel free to define helper functions or use a `where` clause in your definition of `listReverseTR`.
 
-
-### Problem 1(c) 20 points
-
-Without using any built-in functions, write a tail-recursive function:
+This function should have the following example behavior:
 
 ```haskell
-wwhile :: (a -> (Bool, a)) -> a -> a
+ghci> listReverseTR [1, 2, 3, 4]
+[4, 3, 2, 1]
+
+ghci> listReverseTR ["i", "want", "to", "ride", "my", "bicycle"]
+["bicycle", "my", "ride", "to", "want", "i"]
+
+ghci> listReverseTR []
+[]
 ```
 
-such that `wwhile f x` returns a value `x'` obtained from the repeated application of the input function `f`.
+<details>
+  <summary>Hint</summary>
 
-`f` will always take in an input and return a tuple of a boolean and a result. `wwhile` takes in such a function `f` and applies it to the given `x` returning a boolean and a result. `wwhile` then keeps applying `f` to this new result and each result after that until the boolean returned is false. In which case, the result of the last call of `f` is returned.
+  You don't need to use `(++)` (the list append function) to implement `listReverseTR`.
+</details>
 
-For example:
-Given a function `f x = (x < 10, x + 2)`, `wwhile f 8` will call `f 8` which will return `(True,10)`. Since the boolean of `f 8` is true, `f 10` will be called and will return `(False,12)`. Because the boolean from `f 10` is false, `wwhile f 8` will return `12`.
+### Problem 1(c): Tail-recursively doubling with skips (15 points)
 
-Once you have implemented the function,
-you should get the following behavior:
+For assignment 1, you implemented a function `doubleEveryOther :: [Integer] -> [Integer]` that takes a list of integers and returns the same list of integers, but with every second element doubled.  However, your implementation was not necessarily tail-recursive.  For this problem, you will implement a function `doubleEveryOtherTR :: [Integer] -> [Integer]` that has the same type as `doubleEveryOther`, but is tail-recursive.  Feel free to define helper functions or use a `where` clause in your definition of `doubleEveryOtherTR`.
+
+This function should have the following example behavior:
 
 ```haskell
-ghci> let f x = (x < 10, x+2) in wwhile f 3
-13
-ghci> let f x = let xx = x * x * x in (xx < 100, xx) in wwhile f 2
-512
+ghci> doubleEveryOtherTR [8,7,6,5]
+[8,14,6,10]
+
+ghci> doubleEveryOtherTR [1,2,3]
+[1,4,3]
 ```
 
-You can think of this function as repeatedly performing a given operation `f` on a given value `x`
-until the conditional statement in `f`, whose value is the first item in the returned tuple, is `false`.
-The second item in the returned tuple is the input for the next recursive call.
-Thus, the final value will be `(false, <first value for which condition is no longer true>)`.
+### Problem 1(d): Tail-recursively summing over a list (10 points)
 
+For assignment 1, you implemented a function `sumList :: [Integer] -> Integer` that takes a list of integers and adds them up to produce a single sum.  However, your implementation was not necessarily tail-recursive.  For this problem, you will implement a function `sumListTR :: [Integer] -> [Integer]` that has the same type as `sumList`, but is tail-recursive.  Feel free to define helper functions or use a `where` clause in your definition of `sumListTR`.
 
-### Problem 1(d) 20 points
-
-Fill in the implementation of the function
+This function should have the following example behavior:
 
 ```haskell
-fixpointL :: (Int -> Int) -> Int -> [Int]
+ghci> sumListTR [1, 2, 3, 4]
+10
+
+ghci> sumListTR [1, -2, 3, 5]
+7
+
+ghci> sumListTR [1, 3, 5, 7, 9, 11]
+36
 ```
-The fixpoint of a function `f` is a point at which `f(x) = x`.
-The expression  `fixpointL f x` should return the list  
-`[x_0, x_1, x_2, x_3, ... , x_n]` where
-
-* `x = x_0`
-* `f x_0 = x_1, f x_1 = x_2, f x_2 = x_3, ... f x_n = x_{n+1}`
-* `x_n = x_{n+1}`
-
-When you are done, you should see the following behavior:
-
-```haskell
->>> fixpointL collatz 1
-[1]
->>> fixpointL collatz 2
-[2,1]
->>> fixpointL collatz 3
-[3,10,5,16,8,4,2,1]
->>> fixpointL collatz 4
-[4,2,1]
->>> fixpointL collatz 5
-[5,16,8,4,2,1]
-
->>> fixpointL g 0
-[0, 1000000, 540302, 857553, 654289,
-793480,701369,763959,722102,750418,
-731403,744238,735604,741425,737506,
-740147,738369,739567,738760,739304,
-738937,739184,739018,739130,739054,
-739106,739071,739094,739079,739089,
-739082,739087,739083,739086,739084,
-739085]
-```
-
-The last one is because `cos 0.739085` is approximately `0.739085`.
-
-It is possible for a function to have multiple fixpoints.
-This function should stop at the first one encountered.
-
-
-### Problem 1(e) 20 points
-
-Without using any built-in functions,
-**modify the skeleton** for `fixpointW`
-to obtain a function
-
-```haskell
-fixpointW :: (Int -> Int) -> Int -> Int
-```
-
-such that `fixpointW f x` returns
-**the last element** of the list
-returned by `fixpointL f x`.
-
-Once you have implemented the
-function, you should get the
-following behavior:
-
-```haskell
-ghci> fixpointW collatz 1
-1
-
-ghci> fixpointW collatz 2
-1
-
-ghci> fixpointW collatz 3
-1
-
-ghci> fixpointW collatz 4
-1
-
-ghci> fixpointW collatz 5
-1
-
-ghci> fixpointW g 0
-739085
-```
-
 
 ## Part 2: Random Art
 
