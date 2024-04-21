@@ -244,41 +244,66 @@ ghci> sumListTR [1, 3, 5, 7, 9, 11]
 
 ## Part 2: Random Art
 
-By the end of this assignment, you should be able to produce
-pictures of the kind shown below. To do so, we shall devise a
-grammar for a certain class of expressions, design a Haskell
-datatype whose values correspond to such expressions, write
-code to evaluate the expressions, and then write a function
-that randomly generates such expressions and plots them, thus
-producing random psychedelic art.
+By the end of this assignment, you'll be able to produce randomly generated algorithmic art, like this:
 
 **Color Images**
 
-![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/color1.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/color2.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/color3.jpg)
+![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/color1.jpg)
 
-**Gray Scale Images**
+![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/color2.jpg)
 
-![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/art_g_sample.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/gray2.jpg) ![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/gray3.jpg)
+![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/color3.jpg)
 
+**Grayscale Images**
 
-### Problem 2(a) 15 points
+![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/art_g_sample.jpg)
 
-The expressions described by the grammar:
+![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/gray2.jpg)
+
+![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/gray3.jpg)
+
+To do so, we will:
+
+* Define a *syntax* for arithmetic expressions.
+* Design a Haskell datatype whose values correspond to those expressions.
+* Write a small *interpreter* to evaluate the expressions, thereby giving a *semantics* to our syntax.  At this point, we will have implemented a tiny, special-purpose programming language.
+* Write a small *program synthesizer* that randomly generates programs in our tiny programming language and plots them, thus
+producing random psychedelic art.
+
+Our first step in generating random art will be to define a *syntax* of expressions for our tiny language.
+
+An expression will be used to determine what color should appear in the final image at a given (`x`, `y`)-coordinate.  An expression can therefore be thought of as a function over the arguments `x` and `y`.
+
+Here is the complete grammar of expressions:
 
 ```
 e ::= x
     | y
-    | sin (pi*e)
-    | cos (pi*e)
-    | ((e + e)/2)
-    | e * e
-    | (e<e ? e : e)
+    | sin(pi*e)      -- the "sinpi" function
+    | cos(pi*e)      -- the "cospi" function
+    | ((e + e)/2)    -- average the value of two expressions
+    | e * e          -- multiply two expressions
+    | (e<e ? e : e)  -- conditional: compare the values of two expressions and take one of two branches
 ```
 
-where pi stands for the constant 3.142, all functions over the variables
-x,y, which are guaranteed to produce a value in the range [-1,1] when x and
-y are in that range. We can represent expressions of this grammar
-using values of the following datatype:
+For instance, here is an example expression:
+
+```
+sin(pi*((x+y)/2))
+```
+
+This expression represents a function that takes `x` and `y`, averages them together, then returns the ["sinpi"](https://en.wikipedia.org/wiki/Sine_and_cosine#Turns_based_implementations) of the resulting value.  (For the purposes of this assignment, `pi` is defined to be the constant 3.142.)
+
+Here's a slightly more complicated expression that contains a conditional:
+
+```
+(x<y?sin(pi*x):cos(pi*y))
+```
+This expression represents a function that takes `x` and `y` and compares them.  If the value of `x` is less than the value of `y`, the function returns the "sinpi" of `x`, that is, `sin(pi*x)`; otherwise, it returns the "cospi" of `y`, that is, `cos(pi*y)`.
+
+If the arguments `x` and `y` are in the range [-1.0,1.0], all expressions written using the above grammar are guaranteed to evaluate to a value in the range [-1.0,1.0].
+
+However, the above arithmetic expressions are just *strings*, which are very hard to compute with!  Instead of working with strings, we'll define the following *recursive Haskell datatype*, named `Expr`, for representing our arithmetic expressions.  Each of the *constructors* of `Expr` represents one of the alternatives allowed by our syntax above.
 
 ```haskell
 data Expr
@@ -291,13 +316,29 @@ data Expr
   | Thresh  Expr Expr Expr Expr
 ```
 
-First, write a function
+Expressions of type `Expr` are *abstract syntax trees* of expressions in our grammar.  For example, the abstract syntax tree of our first example expression above, `sin(pi*((x+y)/2))`, is:
+
+```haskell
+Sine (Average VarX VarY)
+```
+
+And the abstract syntax tree of our second example expression, `(x<y?sin(pi*x):cos(pi*y))`, is:
+
+```haskell
+Thresh VarX VarY (Sine VarX) (Cosine VarY)
+```
+
+These abstract syntax trees, or *ASTs* for short, will enable us to write an interpreter for arithmetic expressions.  However, ASTs can be rather verbose and ugly.  (Most people would rather read `(x + y/2) * x` than `Times (Average VarX VarY) VarX`!)  Therefore, your first task for this assignment will be to write a *pretty-printer* for `Expr` values that will turn them back into strings.  (A pretty-printer is the opposite of a *parser*: a parser turns strings into ASTs, while a pretty-printer turns ASTs into strings.)
+
+### Problem 2(a): Pretty-printing arithmetic expressions (15 points)
+
+For this problem you will write a function
 
 ```haskell
 exprToString :: Expr -> String
 ```
 
-to enable the printing of expressions. Once you have implemented
+that takes an argument of type `Expr` and pretty-prints it, turning it into a `String`. Once you have implemented
 the function, you should get the following behavior:
 
 ```haskell
@@ -311,28 +352,53 @@ ghci> exprToString sampleExpr2
 "(x<y?sin(pi*x):cos(pi*y))"
 ```
 
+where `sampleExpr0`, `sampleExpr1`, and `sampleExpr2` are defined as follows:
 
-### Problem 2(b) 15 points
+```haskell
+sampleExpr0 :: Expr
+sampleExpr0 = Sine (Average VarX VarY)
 
-Next, write a function
+sampleExpr1 :: Expr
+sampleExpr1 = Thresh VarX VarY
+                VarX
+                (Times (Sine VarX) (Cosine (Average VarX VarY)))
+
+sampleExpr2 :: Expr
+sampleExpr2 = Thresh VarX VarY (Sine VarX) (Cosine VarY)
+```
+
+<details>
+  <summary>Hint</summary>
+
+  One sensible way to implement `exprToString` is by writing one equation to handle each of the seven `Expr` constructors.
+</details>
+
+<details>
+  <summary>Hint</summary>
+
+  Because `Expr` is a recursive data type, `exprToString` will be a recursive function.  (But it doesn't have to be tail-recursive!)
+</details>
+
+### Problem 2(b): Evaluating Arithmetic Expressions (15 points)
+
+Our next step will be to write an *interpreter* for `Expr`s.  We already have a syntax for our little language, and by writing an interpreter we will give a *semantics* to our syntax.  That means that, after doing this problem, you will have implemented a (tiny, special-purpose) programming language!
+
+For this problem, you will implement a function
 
 ```haskell
 eval :: Double -> Double -> Expr -> Double
 ```
 
 such that `eval x y e` returns the result of evaluating
-the expression `e` at the point `(x, y)` that is, evaluating
-the result of `e` when `VarX` has the value `x` and `VarY` has
-the value `y`.
+the expression `e` at the point `(x, y)`, where `e` is represented as an `Expr`.
+In other words, `eval x y e` returns the value of `e` when `VarX` has the value `x` and `VarY` has the value `y`.
+`eval` should always return a value within the range [-1.0,1.0].
 
-* You should use library functions like,
- `sin`, and `cos` to build your evaluator.
+* You should use library functions like `sin` and `cos` to implement `eval`, as well as arithmetic operations like `+`, `*`, and `/`.
 
-* Recall that `Sine VarX` corresponds to
-  the expression `sin(pi*x)`
+* Recall that `Sine VarX` corresponds to the expression `sin(pi*x)` and `Cos VarX` corresponds to the expression `cos(pi*x)`.
 
-Once you have implemented the function,
-you should get the following behavior:
+Once you have implemented `eval`, you should get the following behavior (recall that you can run `stack ghci` to get to a GHCi prompt):
 
 ```haskell
 ghci> eval  0.5 (-0.5) sampleExpr0
@@ -345,25 +411,41 @@ ghci> eval  0.5 0.2    sampleExpr2
 0.8090169943749475
 ```
 
-If you execute
+where `sampleExpr0` and `sampleExpr2` are defined as above.
+
+Once `eval` is implemented, if you run `stack ghci` and then run
 
 ```haskell
 ghci> emitGray "sample.png" 150 sampleExpr3
 ```
-(or just run `make` if your `ghci` is not working)
+
+at the GHCi prompt,
 you should get a file `img/sample.png` in
-your working directory. To receive full
-credit, this image must look like the
-leftmost grayscale image displayed above.
-Note that this requires your `eval` to
-work correctly. A message `Assert failure...` is an
+your working directory. If your implementation of `eval` is correct, your image will look like this:
+
+![](https://github.com/UCSC-CSE-114A/02-random-art/raw/main/img/art_g_sample.jpg)
+
+A message `Assert failure...` is an
 indication that your `eval` is returning a value
-outside the valid range `[-1.0,1.0]`.
+outside the valid range of [-1.0,1.0].
 
+<details>
+  <summary>Hint</summary>
 
-### Problem 2(c) 20 points
+  One sensible way to implement `eval` is by writing one equation to handle each of the seven `Expr` constructors.
+</details>
 
-Next, consider the skeleton function:
+<details>
+  <summary>Hint</summary>
+
+  Because `Expr` is a recursive data type, `eval` will be a recursive function.  (But, like `exprToString`, it doesn't have to be tail-recursive!)
+</details>
+
+### Problem 2(c): Synthesizing Random Expressions (20 points)
+
+Now that we know how to evaluate `Expr`s, we will move on to *synthesizing* them.  Our goal will be to generate interesting random expressions that can be used to generate cool-looking images.
+
+We have provided the following skeleton function:
 
 ```haskell
 build :: Int -> Expr
@@ -375,10 +457,15 @@ build 0
 build d       = error "TBD:build"
 ```
 
-Change and extend the function to generate interesting expressions `Expr`.
+The `build` function takes an argument `d` of type `Int`, which represents the *maximum nesting depth* of the expression we wish to generate.  If the maximum depth is `0`, then `build` will randomly return either `VarX` or `VarY`, depending on the result of a coin flip, implemented using a call to the `rand` function in the provided skeleton code.
 
-- A call to `rand n` will return a random number between (0..n-1)
-  Use this function to randomly select operators when
+`VarX` and `VarY` are the only expressions that have depth 0.  The expression `Sine VarX` has depth 1 and the expressions `Sine (Average VarX VarY)` and `Average (Sine VarX) VarY` have depth 2.  A random expression of depth `d` can be built by randomly composing sub-expressions of depth `d-1`.
+
+Your job will be to implement the rest of the `build` function, for cases where the provided depth argument is greater than 0.  Use the seven `Expr` constructors to create interesting results, and make recursive calls to `build` with a smaller depth argument.
+
+
+- A call to `rand n` will return a random number between 0 and `n-1`.
+  You can use this function to randomly select operators when
   composing subexpressions to build up larger expressions.
   For example, in the above, at depth `0` we generate the expressions  
   `VarX` and `VarY` with equal probability.
@@ -387,12 +474,14 @@ Change and extend the function to generate interesting expressions `Expr`.
   built by randomly composing  sub-expressions of depth `d-1` and the
   only expressions of depth `0` are `VarX` and `VarY`.
 
-With this in place you can generate random art using the functions
+Once `build` is implemented, you can generate random art using the provided functions `emitRandomGray` and `emitRandomColor`, which have the following signatures:
 
 ```haskell
 emitRandomGray  :: Int -> (Int, Int) -> IO ()
 emitRandomColor :: Int -> (Int, Int) -> IO ()
 ```
+
+(The `IO ()` return type means that `emitRandomGray` and `emitRandomColor` are functions that perform an `IO` side effect: in particular, they generate a file containing your random art image!)
 
 For example, running
 
@@ -401,49 +490,44 @@ ghci> emitRandomGray 150 (3, 12)
 ```
 
 will generate a gray image `img/grag_150_3_12.png` by:
-randomly generating an `Expr`  
-
-1. Whose  `depth` is equal to `3`,
-2. Using the **seed** value of `12`.
+randomly generating an `Expr` with maximum nesting depth of `3`, using the **seed** value of `12`.
 
 Re-running the code with the same parameters will yield
 the same image. (But different `seed` values will yield
-different images).
+different images!)
 
-The gray scale image, is built by mapping out a single
+A grayscale image (generated by `emitRandomGray`) is built by mapping out a single
 randomly generated expression over the plane.
 The color image (generated by `emitRandomColor`) is built
-by generating three `Expr` for the Red, Green and Blue
-intensities of each pixel.
+by generating three `Expr`s, one for each of the red, blue, and green values of each pixel.
 
 Play around with how you generate the expressions, using the
 tips below.
 
 - Depths of 8-12 produce interesting pictures, but play around!
-- Make sure your expressions don't get *cut-off* early with
-  `VarX`, `VarY` as small expressions give simple pictures.
+- Make sure your expressions don't get "cut off" early with `VarX`, `VarY` as small expressions give simple pictures.
 - Play around to bias the generation towards more interesting operators.
 
 Save the parameters (i.e. the depth and the seeds)
 for your favorite three color images in the bodies of
-`c1`, `c2`, `c3` respectively, and favorite three gray
+`c1`, `c2`, `c3` respectively, and your favorite three gray
 images in `g1`, `g2` , `g3`.
 
+### Problem 2(d): Designing an Extended Language (20 points)
 
-### Problem 2(d) 20 points
+For the final part of this assignment, you'll go from being a language implementer to being a language *designer*.  In particualr, you'll extend our language of arithmetic expressions by adding **two** new operators to the syntax of your language.
 
-Finally, add **two** new operators to the grammar, i.e. to the
-datatype, by introducing two new datatype constructors, and adding the
-corresponding cases to `exprToString`, `eval`, and `build`.
-The only requirements are that the operators must return
-values in the range `[-1.0,1.0]` if their arguments (i.e. `VarX` and `VarY`)
-are in that range, and that one of the operators take **three**
-arguments, i.e. one of the datatype constructors is of the form:
-`Ctor Expr Expr Expr`
+To do this, you'll need to add two new constructors to the `Expr` datatype, bringing the total number of `Expr` constructors to nine.  You'll also need to modify all of the functions you've implemented that operate on `Expr`s: `exprToString`, `eval`, and `build`.
 
-Make sure that the operators you add can accept all inputs in `[-1.0,1.0]`.
+The only requirements for your two new operators that the operators must return
+values in the range [-1.0,1.0] if their arguments (i.e. `VarX` and `VarY`)
+are in that range, and that one of the operators must take **three**
+arguments, i.e., one of the datatype constructors is of the form:
+`Ctor Expr Expr Expr`.
+
+Make sure that the operators you add can accept all inputs in the rang [-1.0,1.0].
 This includes negative numbers and zero. Remember, operations like square root
 and division will fail for certain inputs.
 
 You can include images generated with these new operators
-when choosing your favorite images for part (c).
+when choosing your favorite images for part (c) of the assignment.
