@@ -1,6 +1,10 @@
 # Assignment 2: Tail Recursion and Random Art (160 points)
 
-The objective of this assignment is for you to improve your understanding of recursion and recursive datatypes, which are key for understanding how programming languages are implemented.  In the first part of the assignment, you'll get practice with tail recursion.  In the second part of the assignment, you'll define a (recursive, of course!) type for **expressions** in a small, special-purpose programming language, and you'll implement an **interpreter** for those expressions, which will ultimately produce a random psychedelic image!
+The objective of this assignment is for you to improve your understanding of recursion and recursive datatypes, which are key for understanding how programming languages are implemented.
+
+In the first part of the assignment, you'll get practice with tail recursion.
+
+In the second part of the assignment, you'll define a (recursive, of course!) type for **expressions** in a small, special-purpose programming language. Then you'll implement an **interpreter** for those expressions, which will ultimately produce a random psychedelic image!
 
 ## Environment and Setup
 
