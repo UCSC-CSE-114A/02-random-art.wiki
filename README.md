@@ -118,7 +118,7 @@ listLength (_:xs) = 1 + listLength xs
 
 Unless it's called on an empty list, the last thing that `listLength` does before returning is a `+` operation -- it adds `1` together with the result of calling `listLength`.  Therefore, `listLength` is *not* tail-recursive, because the last thing it does before returning is call `+`, rather than making a recursive call to itself.
 
-When executed, non-tail-recursive functions can quickly run out of stack space.  If we call `listLength` on a particularly long list, it will quickly run out of space.  For instance, if we use Haskell's `replicate` function to create a list of 100 million `5`s and then call `listLength` on it, we may overflow the stack.
+When executed, non-tail-recursive functions can quickly run out of stack space, because they use space proportional to the size of their input.
 
 Under the hood, tail-recursive functions can be efficiently implemented in such a way that each recursive call to a function can reuse the same *stack frame* as the previous call.  Unlike non-tail-recursive functions, which can quickly run out of stack space, tail-recursive functions only require a small constant amount of stack space to run.
 
