@@ -20,7 +20,7 @@ Next, you need to configure the autograder client (so that it knows who you are!
 
 1. Copy the provided `config.example.json` file into a new `config.json` file.
     - **WARNING:** Do not use a config file from any other source! If you use a different assignment's config, you may inadvertently submit to the wrong assignment, potentially losing points across *both* assignments.
-2. Replace the "user" field in `config.json` with your UCSC student emial.
+2. Replace the "user" field in `config.json` with your UCSC student email.
 3. Replace the "pass" field in `config.json` with the special autograder password you should have received at the start of the course.
     - **WARNING:** This is *not* the same as your UCSC Blue or Gold password -- that's the wrong password!
     - If you haven't received an email with an autograder password, contact course staff.
