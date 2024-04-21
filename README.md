@@ -1,4 +1,4 @@
-# Assignment 2: Tail Recursion and Random Art (160 points)
+# Assignment 2: Tail Recursion and Random Art (125 points)
 
 The objective of this assignment is for you to improve your understanding of recursion and recursive datatypes, which are key for understanding how programming languages are implemented.
 
@@ -379,7 +379,7 @@ sampleExpr2 = Thresh VarX VarY (Sine VarX) (Cosine VarY)
   Because `Expr` is a recursive data type, `exprToString` will be a recursive function.  (But it doesn't have to be tail-recursive!)
 </details>
 
-### Problem 2(b): Evaluating Arithmetic Expressions (15 points)
+### Problem 2(b): Evaluating arithmetic expressions (15 points)
 
 Our next step will be to write an *interpreter* for `Expr`s.  We already have a syntax for our little language, and by writing an interpreter we will give a *semantics* to our syntax.  That means that, after doing this problem, you will have implemented a (tiny, special-purpose) programming language!
 
@@ -441,7 +441,7 @@ outside the valid range of [-1.0,1.0].
   Because `Expr` is a recursive data type, `eval` will be a recursive function.  (But, like `exprToString`, it doesn't have to be tail-recursive!)
 </details>
 
-### Problem 2(c): Synthesizing Random Expressions (20 points)
+### Problem 2(c): Synthesizing random arithmetic expressions (20 points)
 
 Now that we know how to evaluate `Expr`s, we will move on to *synthesizing* them.  Our goal will be to generate interesting random expressions that can be used to generate cool-looking images.
 
@@ -513,7 +513,7 @@ for your favorite three color images in the bodies of
 `c1`, `c2`, `c3` respectively, and your favorite three gray
 images in `g1`, `g2` , `g3`.
 
-### Problem 2(d): Designing an Extended Language (20 points)
+### Problem 2(d): Designing an extended language of arithmetic expressions (20 points)
 
 For the final part of this assignment, you'll go from being a language implementer to being a language *designer*.  In particualr, you'll extend our language of arithmetic expressions by adding **two** new operators to the syntax of your language.
 
