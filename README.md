@@ -167,10 +167,10 @@ assoc :: Int -> String -> [(String, Int)] -> Int
 Here are two example calls to `assoc`:
 
 ```haskell
-ghci> assoc 0 "william" [("ranjit", 85), ("william",23), ("moose",44)])
+ghci> assoc 0 "owen" [("cormac", 85), ("owen",23), ("lindsey",44)])
 23
 
-ghci> assoc 0 "bob" [("ranjit",85), ("william",23), ("moose",44)] -- "bob" doesn't match any entry in the list
+ghci> assoc 0 "pikachu" [("cormac",85), ("owen",23), ("lindsey",44)] -- "pikachu" doesn't match any entry in the list
 0
 ```
 
