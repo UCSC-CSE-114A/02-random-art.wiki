@@ -1,4 +1,4 @@
-# Assignment 2: Tail Recursion and Random Art (125 points)
+# Assignment 2: Tail Recursion and Random Art (105 points)
 
 The objective of this assignment is for you to improve your understanding of recursion and recursive datatypes, which are key for understanding how programming languages are implemented.
 
@@ -328,7 +328,7 @@ And the abstract syntax tree of our second example expression, `(x<y?sin(pi*x):c
 Thresh VarX VarY (Sine VarX) (Cosine VarY)
 ```
 
-These abstract syntax trees, or *ASTs* for short, will enable us to write an interpreter for arithmetic expressions.  However, ASTs can be rather verbose and ugly.  (Most people would rather read `(x + y/2) * x` than `Times (Average VarX VarY) VarX`!)  Therefore, your first task for this assignment will be to write a *pretty-printer* for `Expr` values that will turn them back into strings.  (A pretty-printer is the opposite of a *parser*: a parser turns strings into ASTs, while a pretty-printer turns ASTs into strings.)
+These abstract syntax trees, or *ASTs* for short, will enable us to write an interpreter for arithmetic expressions.  However, ASTs can be rather verbose and ugly.  (Most people would rather read `((x + y)/2) * x` than `Times (Average VarX VarY) VarX`!)  Therefore, your first task for this assignment will be to write a *pretty-printer* for `Expr` values that will turn them back into strings.  (A pretty-printer is the opposite of a *parser*: a parser turns strings into ASTs, while a pretty-printer turns ASTs into strings. Thankfully, pretty-printing is usually easier than parsing.)
 
 ### Problem 2(a): Pretty-printing arithmetic expressions (15 points)
 
@@ -370,7 +370,7 @@ sampleExpr2 = Thresh VarX VarY (Sine VarX) (Cosine VarY)
 <details>
   <summary>Hint</summary>
 
-  One sensible way to implement `exprToString` is by writing one equation to handle each of the seven `Expr` constructors.
+  A sensible way to implement `exprToString` is by writing one equation to handle each of the seven `Expr` constructors.
 </details>
 
 <details>
@@ -513,9 +513,9 @@ for your favorite three color images in the bodies of
 `c1`, `c2`, `c3` respectively, and your favorite three gray
 images in `g1`, `g2` , `g3`.
 
-### Problem 2(d): Designing an extended language of arithmetic expressions (20 points)
+### Problem 2(d): Designing an extended language of arithmetic expressions (just for fun and practice; no points)
 
-For the final part of this assignment, you'll go from being a language implementer to being a language *designer*.  In particualr, you'll extend our language of arithmetic expressions by adding **two** new operators to the syntax of your language.
+For the final part of this assignment, you'll go from being a language implementer to being a language *designer*.  In particular, you'll extend our language of arithmetic expressions by adding **two** new operators to the syntax of your language.
 
 To do this, you'll need to add two new constructors to the `Expr` datatype, bringing the total number of `Expr` constructors to nine.  You'll also need to modify all of the functions you've implemented that operate on `Expr`s: `exprToString`, `eval`, and `build`.
 
@@ -525,7 +525,7 @@ are in that range, and that one of the operators must take **three**
 arguments, i.e., one of the datatype constructors is of the form:
 `Ctor Expr Expr Expr`.
 
-Make sure that the operators you add can accept all inputs in the rang [-1.0,1.0].
+Make sure that the operators you add can accept all inputs in the range [-1.0,1.0].
 This includes negative numbers and zero. Remember, operations like square root
 and division will fail for certain inputs.
 
