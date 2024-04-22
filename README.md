@@ -4,7 +4,7 @@ The objective of this assignment is for you to improve your understanding of rec
 
 In the first part of the assignment, you'll get practice with tail recursion.
 
-In the second part of the assignment, you'll define a (recursive, of course!) type for **expressions** in a small, special-purpose programming language. Then you'll implement an **interpreter** for those expressions, which will ultimately produce a random psychedelic image!
+In the second part of the assignment, you'll define a (recursive, of course!) type for **expressions** in a small, special-purpose programming language. Then you'll implement an **interpreter** for those expressions, and ultimately produce random psychedelic images using them!
 
 ## Environment and Setup
 
