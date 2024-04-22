@@ -36,17 +36,24 @@ If you see something else, you may be submitting to the wrong assignment -- doub
 
 ## Submission Instructions
 
+**This assignment may be done either individually, or as a team of two.**  When you accept the assignment on GitHub Classroom, you'll be asked to create a team or join an existing team.  If you want to work individually, just create a new team for yourself (and name your team however you like).  If you want to work together with another student, then decide which person will create the team, and then have the other person join the newly created team.  The team will then work together in a single repository.  **Do not join someone's team without getting their permission first!**
+
 When you are ready to submit your solutions to the autograder, follow these instructions step-by-step:
 
 1. You **must** create a file `INTEGRITY.md` at the top level of your assignment repository in which you give credit to all sources you used while working on the assignment. Thorough citation is the way to avoid running afoul of accusations of misconduct.
     - So that you have an idea of the level of detail that is expected, there is an [example `INTEGRITY.md` file](https://ucsc-cse-114a.github.io/spring24/static_files/INTEGRITY.example.md) that you can reference.
     - If you didn't reference any external sources, just say so in `INTEGRITY.md`.
+    - **If you work as a team, then your team's `INTEGRITY.md` file should include the names of both teammates, and should explain how you collaborated on all the assignment problems.**
 2. Commit your changes and push your Git repository. (You should be doing this regularly anyway!)
 3. Submit your solutions using the autograder client:
     ```shell
     python3 -m autograder.cli.submission.submit INTEGRITY.md src/TailRecursion.hs src/RandomArt.hs
     ```
     This command will submit your code for evaluation and print out the autograding results.
+
+If you worked on a team, then **each teammate still needs to individually submit the assignment to the autograder** and will individually receive a grade. You'll submit the same files, but each teammate will have their own personal `config.json` file, which should *not* be checked into the team's repo.
+
+**Important:** If you choose to work as a team of two, **both teammates will still be expected to understand and explain all of the team's submitted code during code walks**.  So you need to **work on all the problems collaboratively, rather than splitting it up** (e.g., Alice does problem 1, Bob does problem 2, ...).  As a result, working on a team may actually be *harder* than working alone (e.g., if your teammate isn't great at communication and collaboration). We recommend working alone *unless* you have already identified a teammate who you know well and are confident that you can communicate and collaborate well with.
 
 You can submit as many times as you like before the deadline, and only the last submission will be counted.
 
