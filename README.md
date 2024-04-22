@@ -519,10 +519,10 @@ For the final part of this assignment, you'll go from being a language implement
 
 To do this, you'll need to add two new constructors to the `Expr` datatype, bringing the total number of `Expr` constructors to nine.  You'll also need to modify all of the functions you've implemented that operate on `Expr`s: `exprToString`, `eval`, and `build`.
 
-The only requirements for your two new operators that the operators must return
-values in the range [-1.0,1.0] if their arguments (i.e. `VarX` and `VarY`)
-are in that range, and that one of the operators must take **three**
-arguments, i.e., one of the datatype constructors is of the form:
+Your two new operators must return
+values in the range [-1.0,1.0] if their arguments (i.e., `VarX` and `VarY`)
+are in that range. One of the operators should take **three**
+arguments, i.e., one of the datatype constructors should be of the form:
 `Ctor Expr Expr Expr`.
 
 Make sure that the operators you add can accept all inputs in the range [-1.0,1.0].
