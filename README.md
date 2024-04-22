@@ -212,6 +212,12 @@ ghci> listReverseTR []
 []
 ```
 
+<details>
+  <summary>Hint</summary>
+
+  You don't need to use `(++)` (the list append function) to implement `listReverseTR`.
+</details>
+
 ### Problem 1(c): Tail-recursively doubling with skips (15 points)
 
 For assignment 1, you implemented a function `doubleEveryOther :: [Integer] -> [Integer]` that takes a list of integers and returns the same list of integers, but with every second element doubled.  However, your implementation was not necessarily tail-recursive.  For this problem, you will implement a function `doubleEveryOtherTR :: [Integer] -> [Integer]` that has the same type as `doubleEveryOther`, but is tail-recursive.  Feel free to define helper functions or use a `where` clause in your definition of `doubleEveryOtherTR`.
