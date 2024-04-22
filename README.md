@@ -36,7 +36,7 @@ If you see something else, you may be submitting to the wrong assignment -- doub
 
 ## Submission Instructions
 
-**This assignment may be done either individually, or as a team of two.**  When you accept the assignment on GitHub Classroom, you'll be asked to create a team or join an existing team.  If you want to work individually, just create a new team for yourself (and name your team however you like).  If you want to work together with another student, then decide which person will create the team, and then have the other person join the newly created team.  The team will then work together in a single repository.  **Do not join someone's team without getting their permission first!**
+**This assignment may be done either individually, or as a team of two.**  When you accept the assignment on GitHub Classroom, you'll be asked to create a team or join an existing team.  If you want to work individually, just create a new team for yourself (and name your team however you like).  If you want to work together with another student, then decide which person will create the team, and then have the other person join the newly created team.  Both of you will need to accept the assignment on GitHub Classroom, but the first person will create the team and the second person will join the team.  The team will then work together in a single repository.  **Do not join someone's team without getting their permission first!**
 
 When you are ready to submit your solutions to the autograder, follow these instructions step-by-step:
 
