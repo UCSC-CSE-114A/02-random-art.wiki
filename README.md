@@ -508,10 +508,10 @@ tips below.
 - Make sure your expressions don't get "cut off" early with `VarX`, `VarY` as small expressions give simple pictures.
 - Play around to bias the generation towards more interesting operators.
 
-Save the parameters (i.e. the depth and the seeds)
+Save the parameters (the depth and the seeds)
 for your favorite three color images in the bodies of
-`c1`, `c2`, `c3` respectively, and your favorite three gray
-images in `g1`, `g2` , `g3`.
+`c1`, `c2`, and `c3` respectively, and for your favorite three gray
+images in `g1`, `g2`, and `g3` respectively.
 
 ### Problem 2(d): Designing an extended language of arithmetic expressions (just for fun and practice; no points)
 
