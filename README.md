@@ -418,7 +418,7 @@ ghci> eval  0.5 0.2    sampleExpr2
 0.8090169943749475
 ```
 
-where `sampleExpr0` and `sampleExpr2` are defined as above.
+where `sampleExpr0` and `sampleExpr2` are defined as above.  (You might get a number that's a *tiny* bit (say, 0.0000000000002) off from these; if so, don't worry about it.)
 
 Once `eval` is implemented, if you run `stack ghci` and then run
 
