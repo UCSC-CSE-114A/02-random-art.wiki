@@ -299,7 +299,7 @@ For instance, here is an example expression:
 sin(pi*((x+y)/2))
 ```
 
-This expression represents a function that takes `x` and `y`, averages them together, then returns the ["sinpi"](https://en.wikipedia.org/wiki/Sine_and_cosine#Turns_based_implementations) of the resulting value.  (For the purposes of this assignment, `pi` is defined to be the constant 3.142.)
+This expression represents a function that takes `x` and `y`, averages them together, then returns the ["sinpi"](https://en.wikipedia.org/wiki/Sine_and_cosine#Turns_based_implementations) of the resulting value. (For this assignment, you'll use Haskell's built-in `pi` constant.)
 
 Here's a slightly more complicated expression that contains a conditional:
 
