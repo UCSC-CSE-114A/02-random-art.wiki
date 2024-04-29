@@ -496,7 +496,7 @@ For example, running
 ghci> emitRandomGray 150 (3, 12)
 ```
 
-will generate a gray image `img/grag_150_3_12.png` by:
+will generate a gray image `img/gray_150_3_12.png` by:
 randomly generating an `Expr` with maximum nesting depth of `3`, using the **seed** value of `12`.
 
 Re-running the code with the same parameters will yield
