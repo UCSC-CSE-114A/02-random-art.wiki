@@ -423,7 +423,7 @@ where `sampleExpr0` and `sampleExpr2` are defined as above.  (You might get a nu
 Once `eval` is implemented, if you run `stack ghci` and then run
 
 ```haskell
-ghci> emitGray "sample.png" 150 sampleExpr3
+ghci> emitRandomGray "sample.png" 150 sampleExpr3
 ```
 
 at the GHCi prompt,
