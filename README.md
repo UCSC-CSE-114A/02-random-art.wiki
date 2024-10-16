@@ -13,7 +13,7 @@ To complete this assignment, you will need the following tools installed. You ca
 * Haskell's [Stack](https://docs.haskellstack.org/en/stable/) toolchain
     - The Stack website has specific instructions for each operating system (e.g. Windows, MacOS).
 * The UCSC [autograder](https://github.com/edulinq/autograder-py) command-line interface
-    - This can be installed using `python3 -m pip install autograder-py`.
+    - This can be installed using `python3 -m pip install -U autograder-py`.
     - You will need to have Python installed on your system to use the autograder client.
 
 Next, you need to configure the autograder client (so that it knows who you are!). This config file contains your credentials, so `config.json` should **not** be committed to your Git repository. (This is especially important for group assignments!)
@@ -25,7 +25,7 @@ Next, you need to configure the autograder client (so that it knows who you are!
     - **WARNING:** This is *not* the same as your UCSC Blue or Gold password -- that's the wrong password!
     - If you haven't received an email with an autograder password, contact course staff.
 
-You can use the command `python3 -m autograder.cli.submission.peek` to check whether your configuration is correct. If you haven't submitted to this assignment yet, you should see the following output:
+You can use the command `python3 -m autograder.run.peek` to check whether your configuration is correct. If you haven't submitted to this assignment yet, you should see the following output:
 
 ```
 No past submission found for this assignment.
@@ -47,7 +47,7 @@ When you are ready to submit your solutions to the autograder, follow these inst
 2. Commit your changes and push your Git repository. (You should be doing this regularly anyway!)
 3. Submit your solutions using the autograder client:
     ```shell
-    python3 -m autograder.cli.submission.submit INTEGRITY.md src/TailRecursion.hs src/RandomArt.hs
+    python3 -m autograder.run.submit INTEGRITY.md src/TailRecursion.hs src/RandomArt.hs
     ```
     This command will submit your code for evaluation and print out the autograding results.
 
@@ -58,8 +58,8 @@ If you worked on a team, then **each teammate still needs to individually submit
 You can submit as many times as you like before the deadline, and only the last submission will be counted.
 
 The autograder client has several other commands that you might find useful.
-* To see the results of your last submission, use `python3 -m autograder.cli.submission.peek`.
-* To see the results of all of your previous submissions, use `python3 -m autograder.cli.submission.history`.
+* To see the results of your last submission, use `python3 -m autograder.run.peek`.
+* To see the results of all of your previous submissions, use `python3 -m autograder.run.history`.
 
 The [autograder client documentation](https://github.com/edulinq/autograder-py/blob/main/README.md#commands-for-students) has a fuller list of commands and their uses.
 
