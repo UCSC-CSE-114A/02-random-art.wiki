@@ -152,8 +152,8 @@ listLengthAccHelper (_:xs) n = listLengthAccHelper xs (n+1)
 We could also define the helper function within a `where` clause attached to the `listLengthAcc` function:
 
 ```haskell
-listLengthAcc' :: [a] -> Int
-listLengthAcc' xs = helper xs 0
+listLengthAcc :: [a] -> Int
+listLengthAcc xs = helper xs 0
   where helper :: [a] -> Int -> Int
         helper []     n = n
         helper (_:xs) n = helper xs (n+1)
