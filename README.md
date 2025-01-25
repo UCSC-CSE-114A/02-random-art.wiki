@@ -137,23 +137,23 @@ listLengthAcc []     n = n
 listLengthAcc (_:xs) n = listLengthAcc xs (n+1)
 ```
 
-`listLengthAcc` takes an extra accumulator argument, so it has a different type than `listLength`.  We'd rather it have exactly the same type as `listLength`, so that it can be a drop-in replacement for `listLength`.  We can accomplish this in various ways.  For instance, we could have `listLengthAcc` call a helper function:
+`listLengthAcc` takes an extra accumulator argument, so it has a different type than `listLength`.  We'd rather it have exactly the same type as `listLength`, so that it can be a drop-in replacement for `listLength`.  We can accomplish this in various ways.  For instance, we could call a separate helper function:
 
 
 ```haskell
-listLengthAcc :: [a] -> Int
-listLengthAcc x = listLengthAccHelper x 0
+listLengthAcc' :: [a] -> Int
+listLengthAcc' x = listLengthAccHelper x 0
 
 listLengthAccHelper :: [a] -> Int -> Int
 listLengthAccHelper []     n = n
 listLengthAccHelper (_:xs) n = listLengthAccHelper xs (n+1)
 ```
 
-We could also define the helper function within a `where` clause attached to the `listLengthAcc` function:
+We could also define the helper function within a `where` clause attached to the function definition:
 
 ```haskell
-listLengthAcc :: [a] -> Int
-listLengthAcc xs = helper xs 0
+listLengthAcc'' :: [a] -> Int
+listLengthAcc'' xs = helper xs 0
   where helper :: [a] -> Int -> Int
         helper []     n = n
         helper (_:xs) n = helper xs (n+1)
