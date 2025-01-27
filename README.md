@@ -29,7 +29,7 @@ When you are ready to submit your assignment to the autograder, follow these ins
     ```shell
     python3 -m autograder.run.submit INTEGRITY.md src/TailRecursion.hs src/RandomArt.hs --user <email> --pass <password> --course <course>
     ```
-    where `<email>` is your UCSC email address, `<pass>` is your autograder password, and `<course>` is an identifier specific to this course and section, which you can find on the Canvas assignment description for this assignment.
+    where `<email>` is your UCSC email address, `<password>` is your autograder password, and `<course>` is an identifier specific to this course and section, which you can find on the Canvas assignment description for this assignment.
 
 Running the `autograder.run.submit` command will submit your code to the autograder for evaluation and print out the results. Have patience -- it might take a minute or two to see output from the autograder. You can submit as many times as you like before the deadline, and only the last submission will be counted.
 
