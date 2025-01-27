@@ -258,9 +258,9 @@ e ::= x
     | y
     | sin(pi*e)      -- the "sinpi" function
     | cos(pi*e)      -- the "cospi" function
-    | ((e + e)/2)    -- average the value of two expressions
-    | e * e          -- multiply two expressions
-    | (e<e ? e : e)  -- conditional: compare the values of two expressions and take one of two branches
+    | ((e+e)/2)      -- average the value of two expressions
+    | e*e            -- multiply two expressions
+    | (e<e?e:e)      -- conditional: compare the values of two expressions and take one of two branches
 ```
 
 For instance, here is an example expression:
@@ -305,7 +305,7 @@ And the abstract syntax tree of our second example expression, `(x<y?sin(pi*x):c
 Thresh VarX VarY (Sine VarX) (Cosine VarY)
 ```
 
-These abstract syntax trees, or *ASTs* for short, will enable us to write an interpreter for arithmetic expressions.  However, ASTs can be rather verbose and ugly.  (Most people would rather read `((x + y)/2) * x` than `Times (Average VarX VarY) VarX`!)  Therefore, your first task for this assignment will be to write a *pretty-printer* for `Expr` values that will turn them back into strings.  (A pretty-printer is the opposite of a *parser*: a parser turns strings into ASTs, while a pretty-printer turns ASTs into strings. Thankfully, pretty-printing is usually easier than parsing.)
+These abstract syntax trees, or *ASTs* for short, will enable us to write an interpreter for arithmetic expressions.  However, ASTs can be rather verbose and ugly.  (Most people would rather read `x*y` than `Times VarX VarY`!)  Therefore, your first task for this assignment will be to write a *pretty-printer* for `Expr` values that will turn them back into strings.  (A pretty-printer is the opposite of a *parser*: a parser turns strings into ASTs, while a pretty-printer turns ASTs into strings. Thankfully, pretty-printing is usually easier than parsing.)
 
 ### Problem 2(a): Pretty-printing arithmetic expressions (15 points)
 
@@ -343,6 +343,8 @@ sampleExpr1 = Thresh VarX VarY
 sampleExpr2 :: Expr
 sampleExpr2 = Thresh VarX VarY (Sine VarX) (Cosine VarY)
 ```
+
+In the strings you print, take care that the parentheses match what's shown in the grammar of expressions above.
 
 <details>
   <summary>Hint</summary>
@@ -482,8 +484,8 @@ Play around with how you generate the expressions, using the
 tips below.
 
 - Depths of 8-12 produce interesting pictures, but play around!
-- Make sure your expressions don't get "cut off" early with `VarX`, `VarY` as small expressions give simple pictures.
-- Play around to bias the generation towards more interesting operators.
+- In your implementation of `build`, make sure your expressions don't get "cut off" early with `VarX`, `VarY` as small expressions give simple pictures.
+- In your implementation of `build`, you can bias the generation towards more interesting operators.
 
 Save the parameters (the depth and the seeds)
 for your favorite three color images in the bodies of
@@ -492,19 +494,17 @@ images in `g1`, `g2`, and `g3` respectively.
 
 ### Problem 2(d): Designing an extended language of arithmetic expressions (just for fun and practice; no points)
 
-For the final part of this assignment, you'll go from being a language implementer to being a language *designer*.  In particular, you'll extend our language of arithmetic expressions by adding **two** new operators to the syntax of your language.
+For the final part of this assignment, you'll go from being a language implementer to being a language *designer*.  In particular, you'll extend our language of arithmetic expressions by adding new operators to your language.
 
-To do this, you'll need to add two new constructors to the `Expr` datatype, bringing the total number of `Expr` constructors to nine.  You'll also need to modify all of the functions you've implemented that operate on `Expr`s: `exprToString`, `eval`, and `build`.
+To do this, you'll need to add new constructors to the `Expr` datatype.  You'll also need to modify all of the functions you've implemented that operate on `Expr`s: `exprToString`, `eval`, and `build`.
 
-Your two new operators must return
+Your new operators must return
 values in the range [-1.0,1.0] if their arguments (i.e., `VarX` and `VarY`)
-are in that range. One of the operators should take **three**
-arguments, i.e., one of the datatype constructors should be of the form:
-`Ctor Expr Expr Expr`.
+are in that range.
 
 Make sure that the operators you add can accept all inputs in the range [-1.0,1.0].
 This includes negative numbers and zero. Remember, operations like square root
 and division will fail for certain inputs.
 
-You can include images generated with these new operators
+You can include images generated with your new operators
 when choosing your favorite images for part (c) of the assignment.
