@@ -510,7 +510,7 @@ images in `g1`, `g2`, and `g3` respectively.
 
 ### Problem 2(d): Designing an extended language of arithmetic expressions (just for fun and practice; no points)
 
-For the final part of this assignment, you'll go from being a language implementer to being a language *designer*.  In particular, you'll extend our language of arithmetic expressions by adding new operators to your language.
+For the final part of this assignment, you'll go from being a language implementer to being a language *designer*.  In particular, you'll extend our language of arithmetic expressions by adding new operators to the language.
 
 To do this, you'll need to add new constructors to the `Expr` datatype.  You'll also need to modify all of the functions you've implemented that operate on `Expr`s: `exprToString`, `eval`, and `build`.
 
