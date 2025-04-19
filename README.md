@@ -436,9 +436,25 @@ build 0
 build d       = error "TBD:build"
 ```
 
-The `build` function takes an argument `d` of type `Int`, which represents the *maximum nesting depth* of the expression we wish to generate.  If the maximum depth is `0`, then `build` will randomly return either `VarX` or `VarY`, depending on the result of a coin flip, implemented using a call to the `rand` function in the provided skeleton code.
+The `build` function takes an argument `d` of type `Int`, which represents the *nesting depth* of the expression we wish to generate.  If the maximum depth is `0`, then `build` will randomly return either `VarX` or `VarY`, depending on the result of a coin flip, implemented using a call to the `rand` function in the provided skeleton code.
 
-`VarX` and `VarY` are the only expressions that have depth 0.  An expression of depth `d` is any expression for which all subexpressions have depth of at most `d-1`.  For example, the expression `Sine VarX` has depth 1, because its subexpression `VarX` has depth 0; the expression `Sine (Average VarX VarY)` has depth 2 because its subexpression `Average VarX VarY` has depth 1; and `Average (Sine VarX) VarY` has depth 2 because its subexpressions `Sine VarX` and `VarY` have depths of 1 and 0, respectively.  A random expression of depth `d` can be built by randomly choosing an `Expr` constructor and calling it with sub-expressions of depth `d-1`.
+An expression of depth `d` is any expression for which all subexpressions have depth of at most `d-1`:
+
+* The expressions `VarX` and `VarY` both have depth 0.
+* The depth of the expression `Sine e` is 1 + the depth of `e`.
+* The depth of the expression `Cosine e` is 1 + the depth of `e`.
+* The depth of the expression `Average e1 e2` is 1 + the maximum of the depths of `e1` and `e2`.
+* The depth of the expression `Times e1 e2` is 1 + the maximum of the depths of `e1` and `e2`.
+* The depth of the expression `Thresh e1 e2 e3 e4` is 1 + the maximum of the depths of `e1`, `e2`, `e3`, and `e4`.
+
+For example:
+
+* the expression `Sine VarX` has depth 1.
+* the expression `Sine (Average VarX VarY)` has depth 2.
+* the expression `Average (Sine VarX) VarY` has depth 2.
+* the expression `Thresh VarX VarY (Times VarX (Sine VarY))` has depth 3.
+
+A random expression of depth `d` can be built by randomly choosing an `Expr` constructor and calling it with sub-expressions of depth `d-1`.
 
 Your job will be to implement the rest of the `build` function, for cases where the provided depth argument is greater than 0.  Use the seven `Expr` constructors to create interesting results, and make recursive calls to `build` with a smaller depth argument.
 
