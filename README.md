@@ -452,7 +452,7 @@ For example:
 * the expression `Sine VarX` has depth 1.
 * the expression `Sine (Average VarX VarY)` has depth 2.
 * the expression `Average (Sine VarX) VarY` has depth 2.
-* the expression `Thresh VarX VarY (Times VarX (Sine VarY))` has depth 3.
+* the expression `Thresh VarX VarY (Average VarX VarY) (Times VarX (Sine VarY))` has depth 3.
 
 A random expression of depth `d` can be built by randomly choosing an `Expr` constructor and calling it with sub-expressions of depth `d-1`.
 
