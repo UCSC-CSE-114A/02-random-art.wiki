@@ -18,11 +18,13 @@ When you accept the assignment on GitHub Classroom, you'll be asked to create a 
 
 Even if you work on a team, **each teammate still needs to individually submit the assignment to the autograder** and will individually receive a grade.
 
+To submit your code, first commit and push your repository to GitHub.  Then, submit to the autograder using the instructions below.  **It's not enough to push to GitHub -- you need to actually submit to the autograder to receive credit!**
+
 When you are ready to submit your assignment to the autograder, follow these instructions step-by-step:
 
 1. You **must** create a file `INTEGRITY.md` at the top level of your assignment repository in which you give credit to all sources you used while working on the assignment. Thorough citation is the way to avoid running afoul of accusations of misconduct.
     - **If you work as a team, then your team's `INTEGRITY.md` file should include the names of both teammates, and should explain how you collaborated on all the assignment problems.**
-    - So that you have an idea of the level of detail that is expected, there is an [example `INTEGRITY.md` file](https://ucsc-cse-114a.github.io/spring25/static_files/INTEGRITY.example.md) that you can reference.
+    - See [Assignment 0](https://github.com/UCSC-CSE-114A/00-lambda/wiki/README) for an example of the  level of detail that is expected.
     - If you didn't reference any external sources, just say so in `INTEGRITY.md`.
 2. Commit and push your changes to your private repository on the CSE114A GitHub organization. (You should be doing this incrementally as you work on the assignment anyway.)
 3. Submit your solutions using the autograder client:
