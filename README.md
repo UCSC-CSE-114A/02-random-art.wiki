@@ -15,7 +15,7 @@ If you choose to work as a team of two, **both teammates will be expected to be 
 We recommend working alone unless you have already identified a teammate who you know well and are confident that you can communicate and collaborate with well.
 
 When you accept the assignment on GitHub Classroom, you'll be asked to create a team or join an existing team.
-* If you want to work individually, just create a new team for yourself (and name your team however you like).
+* If you want to work individually, just create a new team for yourself (and name your team however you like). We recommend working alone unless you have already identified a teammate who you know well and are confident that you can communicate and collaborate with well.
 * If you want to work together with another student, then decide which person will create the team, and then have the other person join the newly created team. Both of you will need to accept the assignment on GitHub Classroom, but the first person will create the team and the second person will join the team.  The team will then work together in a single repository.  **Do not join someone's team without getting their permission first!**
 
 Even if you work on a team, **each teammate still needs to individually submit the assignment to the autograder**. You will each individually receive a grade this way.
