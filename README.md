@@ -10,13 +10,15 @@ In the second part of the assignment, you'll define a (recursive, of course!) ty
 
 **This assignment may be done either individually, or as a team of two.**
 
-If you choose to work as a team of two, **both teammates will be expected to be able to understand and explain all of the submitted code**.  So you need to work on all the problems collaboratively (e.g., Alice and Bob pair program on all problems), rather than splitting it up (e.g., Alice does problem 1, Bob does problem 2, ...). As a result, working on a team may actually be harder than working alone (e.g., if your teammate isn't great at communication and collaboration). We recommend working alone unless you have already identified a teammate who you know well and are confident that you can communicate and collaborate with well.
+If you choose to work as a team of two, **both teammates will be expected to be able to understand and explain all of the submitted code**.  You need to work on all the problems collaboratively -- pair programming on all problems -- rather than splitting up the problems and working independently. As a result, working as a team may actually be harder than working alone, since it depends on both of your communication and collaboration skills.
+
+We recommend working alone unless you have already identified a teammate who you know well and are confident that you can communicate and collaborate with well.
 
 When you accept the assignment on GitHub Classroom, you'll be asked to create a team or join an existing team.
 * If you want to work individually, just create a new team for yourself (and name your team however you like).
 * If you want to work together with another student, then decide which person will create the team, and then have the other person join the newly created team. Both of you will need to accept the assignment on GitHub Classroom, but the first person will create the team and the second person will join the team.  The team will then work together in a single repository.  **Do not join someone's team without getting their permission first!**
 
-Even if you work on a team, **each teammate still needs to individually submit the assignment to the autograder** and will individually receive a grade.
+Even if you work on a team, **each teammate still needs to individually submit the assignment to the autograder**. You will each individually receive a grade this way.
 
 To submit your code, first commit and push your repository to GitHub.  Then, submit to the autograder using the instructions below.  **It's not enough to push to GitHub -- you need to actually submit to the autograder to receive credit!**
 
@@ -59,7 +61,7 @@ All the problems require relatively little code ranging from 2 to 10 lines. If a
 
 ## Checking your Solutions
 
-As you complete each problem, you should run `stack test` to check for various possible issues with your solution. If any tests fail, you will not get full credit. Conversely, you should assume that the autograder may run some additional tests that are not included with the assignment; so having a clean `stack test` does not necessarily mean that your assignment will get full points. You should only trust the numbers reported by the autograder when you [submit your assignment](https://github.com/UCSC-CSE-114A/02-random-art/wiki/README/_edit#submission-instructions).
+As you complete each problem, you should run `stack test` to check for various possible issues with your solution. If any tests fail, you will not get full credit. Conversely, you should assume that the autograder may run some additional tests that are not included with the assignment; so having a clean `stack test` does not necessarily mean that your assignment will get full points. You should only trust the numbers reported by the autograder when you [submit your assignment](#submission-instructions).
 
 When you run `stack test`, the end of the output should include the lines
 
