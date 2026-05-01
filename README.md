@@ -208,7 +208,7 @@ ghci> doubleEveryOtherTR [1,2,3]
 
 ### Problem 1(d): Tail-recursively summing over a list (10 points)
 
-For assignment 1, you implemented a function `sumList :: [Integer] -> Integer` that takes a list of integers and adds them up to produce a single sum.  However, your implementation was not necessarily tail-recursive.  For this problem, you will implement a function `sumListTR :: [Integer] -> [Integer]` that has the same type as `sumList`, but is tail-recursive.  Feel free to define helper functions or use a `where` clause in your definition of `sumListTR`.
+For assignment 1, you implemented a function `sumList :: [Integer] -> Integer` that takes a list of integers and adds them up to produce a single sum.  However, your implementation was not necessarily tail-recursive.  For this problem, you will implement a function `sumListTR :: [Integer] -> Integer` that has the same type as `sumList`, but is tail-recursive.  Feel free to define helper functions or use a `where` clause in your definition of `sumListTR`.
 
 This function should have the following example behavior:
 
